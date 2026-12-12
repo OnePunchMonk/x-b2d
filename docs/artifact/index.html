@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X-B2D: EEG transfer, Phases 1-2 results</title>
+<meta name="claude:search" content="Research report for a cross-device brain-to-image decoding study: a pretraining leakage audit of the universal-brain encoder, 200-way EEG identification results across four encoder sizes, cross-session bridge comparison, checkpoint geometry, and diagrams. Other names: EEG identification report, THINGS-EEG2 transfer study.">
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; line-height: 1.55; color: #1a1a1a; }
+  h1 { font-size: 1.7rem; } h2 { font-size: 1.25rem; margin-top: 2.2rem; border-bottom: 1px solid #ddd; padding-bottom: .3rem; }
+  h3 { font-size: 1.05rem; margin-top: 1.4rem; }
+  table { border-collapse: collapse; width: 100%; margin: .8rem 0; font-size: .95rem; }
+  th, td { border: 1px solid #ddd; padding: .4rem .6rem; text-align: left; vertical-align: top; }
+  th { background: #f5f5f5; }
+  .note { background: #fff6e0; border-left: 3px solid #c58a00; padding: .6rem .9rem; margin: .9rem 0; }
+  .caveat { background: #f3f7ff; border-left: 3px solid #4a7bd8; padding: .6rem .9rem; margin: .9rem 0; }
+  figure { margin: 1.2rem 0; } figure img { width: 100%; border: 1px solid #eee; }
+  figcaption { font-size: .9rem; color: #555; margin-top: .3rem; }
+  code { background: #f5f5f5; padding: 0 .2rem; }
+</style>
+</head>
+<body>
+<h1>X-B2D: EEG transfer, Phases 1-2 results</h1>
+<p>Question: does a visual-semantic adapter learned from high-SNR fMRI transfer to EEG and MEG through frozen <code>universal-brain</code> encoders? This report covers what is done: the pretraining leakage audit, 200-way EEG identification across four encoder sizes, and a cross-session bridge comparison. Diffusion decoding, MEG and fMRI are not included.</p>
+
+<div class="note"><strong>Supersedes the earlier draft.</strong> The earlier 84-way results (chance 1.19%) came from a run that kept only the concepts with exactly the modal repetition count. All numbers below come from the full 200-concept rerun, with 80 repetitions per concept and chance 0.5%.</div>
+
+<h2>What</h2>
+<p>We measure whether a frozen universal-brain encoder, applied to 8-second THINGS-EEG2 windows centred on each image onset, carries enough information to identify which of 200 concepts was shown. We also ask whether a simple bridge between early and late sessions keeps that information.</p>
+<figure>
+  <img src="diagrams/1_pipeline.png" alt="Pipeline diagram">
+  <figcaption>Figure 1. Pipeline. Each trigger gives one 8 s window; the encoder gives patch tokens; the two onset tokens (0-0.5 s and 0.5-1.0 s) are the features; identification and the cross-session bridge are scored on them.</figcaption>
+</figure>
+
+<h2>Why</h2>
+<p>Pretraining can leak the test data. Before reading any number, we checked the pretraining configs. All four THINGS datasets are in pretraining, and the NeuralBench holdout only removes 9 NOD images, not the 200 test concepts. That means zero-shot numbers on THINGS are not clean transfer tests, and every result below carries this caveat.</p>
+<figure>
+  <img src="diagrams/2_leakage_map.png" alt="Leakage map">
+  <figcaption>Figure 2. Gate 0: which THINGS datasets enter pretraining, through which config, and which holdout applies.</figcaption>
+</figure>
+
+<h2>How</h2>
+<h3>Data and windows</h3>
+<p>THINGS-EEG2 sub-01, test sessions 1-4 (about 4,080 triggers per session, 201 codes). Stream at 1000 Hz, 63 EEG channels, mapped to the <code>colin27_1005</code> montage. The official universal-brain processor does the filtering and resampling to 200 Hz.</p>
+<p>Concept selection: the 200 codes whose total count is closest to the median are kept. The one code left out is the catch code <code>99999</code> (96 triggers). Each kept concept contributes its first 80 repetitions, so the final set is 16,000 trials.</p>
+<h3>Features</h3>
+<p>Each window is passed through the frozen encoder, run on one NVIDIA A10G (xtiny excepted: its features come from the earlier CPU cache). The onset patch tokens 8 and 9 (0-0.5 s and 0.5-1.0 s after onset) are flattened per channel. Ablation A1b zeroes everything outside the 1 s epoch before encoding (tiny only). The register-token ablation (A1c) was not run: the released encoder's forward pass has no register input.</p>
+<h3>Gate 1: identification</h3>
+<p>Split-half identification: each concept's repetitions are split at random, templates come from one half, and identification is scored on the other half, averaged over random splits. Chance is 1/200 = 0.5%.</p>
+<h3>Phase 2 bridge</h3>
+<p>Source: sessions 1-2. Target: sessions 3-4. Features are centred per domain and projected onto a 64-component PCA fitted on the source. Procrustes is calibrated on 100 concepts and scored on the other 100. CORAL uses trial-level moments with no labels. Chance is 1/100 = 1%.</p>
+<h3>Geometry</h3>
+<p>Linear CKA on the class-mean matrices, computed in dual form in float64 with a zero-variance guard and clipping to [-1, 1]. RSA is the correlation of the class-mean representational dissimilarity matrices.</p>
+
+<h2>Results</h2>
+<h3>Quantitative: Gate 1 (200-way, chance 0.5%)</h3>
+<table>
+  <tr><th>Encoder</th><th>Params</th><th>Top-1 (split-half)</th><th>x chance</th></tr>
+  <tr><td>xtiny</td><td>1.6M</td><td>1.07%</td><td>2.1x</td></tr>
+  <tr><td>tiny</td><td>5.3M</td><td>1.17%</td><td>2.3x</td></tr>
+  <tr><td>tiny, zero-padded 1 s (A1b)</td><td>5.3M</td><td>1.30%</td><td>2.6x</td></tr>
+  <tr><td>small</td><td>21M</td><td>1.06%</td><td>2.1x</td></tr>
+  <tr><td>base</td><td>85M</td><td>1.06%</td><td>2.1x</td></tr>
+</table>
+<figure>
+  <img src="diagrams/3_gate1_bars.png" alt="Gate 1 bars">
+  <figcaption>Figure 3. Gate 1 results against the 0.5% chance line.</figcaption>
+</figure>
+<p>All encoders sit between 1.06% and 1.30%, about two to three times chance. Accuracy is similar across the four sizes, but no statistical test was run, so we do not claim scale has no effect.</p>
+
+<h3>Quantitative: cross-session bridge (100-way held-out, chance 1%)</h3>
+<table>
+  <tr><th>Encoder</th><th>No bridge</th><th>Procrustes</th><th>CORAL</th></tr>
+  <tr><td>xtiny</td><td>1.32%</td><td>0.87%</td><td>1.42%</td></tr>
+  <tr><td>tiny</td><td>1.45%</td><td>1.45%</td><td>1.61%</td></tr>
+  <tr><td>small</td><td>1.16%</td><td>1.24%</td><td>1.26%</td></tr>
+  <tr><td>base</td><td>1.45%</td><td>1.11%</td><td>1.34%</td></tr>
+</table>
+<figure>
+  <img src="diagrams/4_bridge_bars.png" alt="Bridge comparison">
+  <figcaption>Figure 4. Bridge comparison on 100 held-out concepts. One concept is about 1 point here. No noise estimate was computed, so the differences are reported as numerically small, not as established noise.</figcaption>
+</figure>
+
+<h3>Quantitative: checkpoint geometry</h3>
+<table>
+  <tr><th>Pair</th><th>Linear CKA</th><th>RSA</th></tr>
+  <tr><td>xtiny vs tiny</td><td>0.963</td><td>0.932</td></tr>
+  <tr><td>xtiny vs small</td><td>0.953</td><td>0.918</td></tr>
+  <tr><td>xtiny vs base</td><td>0.942</td><td>0.900</td></tr>
+  <tr><td>tiny vs small</td><td>0.977</td><td>0.956</td></tr>
+  <tr><td>tiny vs base</td><td>0.972</td><td>0.945</td></tr>
+  <tr><td>small vs base</td><td>0.988</td><td>0.974</td></tr>
+</table>
+<div class="caveat">An earlier draft reported CKA values above 1. That was a bug in the primal computation. The dual-form version is bounded, and a unit test checks it against the primal form. The values above come from the fixed code.</div>
+
+<h3>Controls</h3>
+<p>Run on the cached features with the same trial index (<code>scripts/controls_modal.py</code>, Modal CPU, no GPU). Chance is 0.5%.</p>
+<table>
+  <tr><th>Encoder</th><th>Pooled split-half</th><th>Within-session (mean of 4)</th><th>Shuffled labels</th></tr>
+  <tr><td>xtiny</td><td>1.07%</td><td>0.82%</td><td>0.51%</td></tr>
+  <tr><td>tiny</td><td>1.17%</td><td>0.91%</td><td>0.53%</td></tr>
+  <tr><td>small</td><td>1.06%</td><td>0.90%</td><td>0.52%</td></tr>
+  <tr><td>base</td><td>1.06%</td><td>0.92%</td><td>0.53%</td></tr>
+</table>
+<p>The pooled column reproduces Gate 1, so the control index matches the main run. Shuffled labels fall to chance, so the Gate 1 signal depends on the concept labels. Within-session accuracy is about 0.9%, which is still above chance. It is lower than pooled, but this comparison is not like-for-like: each session gives about 10 templates per concept (8 for session 4), against about 40 when pooled. So the drop cannot be read as evidence for or against session drift.</p>
+<h3>Qualitative</h3>
+<ul>
+  <li>Identification is above chance for every encoder, about two to three times chance. Shuffled labels fall to chance, and within-session accuracy stays above chance, but the signal is weak and the within-session comparison is confounded by template count.</li>
+  <li>The zero-padded 1 s epoch scores slightly higher than the continuous window for tiny (1.30% vs 1.17%). That is the opposite of what the neighbouring-image argument predicts, so it needs the controls before any interpretation.</li>
+  <li>Larger encoders agree with each other more than they agree with xtiny. Small and base are the closest pair (CKA 0.988), and xtiny is the most distinct.</li>
+  <li>Bridges do not reliably help. Procrustes lowers accuracy for xtiny and base and raises it slightly for small. CORAL differs from no bridge by −0.11 to +0.16 points across encoders; without a variance estimate we call this numerically close, not within noise. We read this as no gain detected at this sample size, not as evidence against bridging.</li>
+  <li>The pretraining leakage means none of these numbers says anything about transfer to a new device.</li>
+</ul>
+
+<h2>Limits and next steps</h2>
+<ul>
+  <li><strong>Controls:</strong> done (above). A matched-template within-session comparison would tighten the drift question; that is not yet run.</li>
+  <li><strong>Cached features:</strong> the xtiny features came from an earlier run on CPU, read from a cache. The model and inputs are the same, but the xtiny number has not been reproduced on the GPU run itself.</li>
+  <li><strong>Clean transfer:</strong> a non-THINGS visual EEG set (Gate 0).</li>
+  <li><strong>Not in scope:</strong> diffusion decoding (Phase 3), MEG and fMRI as second devices.</li>
+</ul>
+
+<h2>Method and provenance</h2>
+<p>Code: a private repository, <code>x-b2d</code>. Data: THINGS-EEG2 sub-01 from the public Hugging Face mirror. Encoder: <code>facebook/universal-brain</code> v0.1 (weights CC BY-NC 4.0). Hardware: one NVIDIA A10G on Modal for the 200-concept run of tiny, small and base (encoder confirmed on CUDA). The xtiny features were read from an earlier CPU run's cache. Review before launch: Mistral Vibe, agy and Codex approved the final code. Cursor was unavailable (weekly usage limit), so it did not review it.</p>
+</body>
+</html>

@@ -1,0 +1,82 @@
+✓ Initialized. View run at 
+https://modal.com/apps/onepunchmonk/main/ap-rqTCc5P55sti0DiuzTk345
+✓ Created objects.
+├── 🔨 Created mount /Users/aggar/Desktop/x-b2d/scripts/run_phase12_modal.py
+├── 🔨 Created mount /Users/aggar/Desktop/x-b2d/xb2d
+└── 🔨 Created function run.
+2026-12-12 13:19:11.990 +00:00 | WARNING  | vector_quantize_pytorch.vector_quantize_pytorch:__init__:397 - `threshold_ema_dead_code` is deprecated, please use `dead_code_threshold_ratio` (a ratio in [0, 1) of the mean cluster size, e.g. 0.1) instead
+2026-12-12 13:19:11.990 +00:00 | WARNING  | vector_quantize_pytorch.vector_quantize_pytorch:__init__:397 - `threshold_ema_dead_code` is deprecated, please use `dead_code_threshold_ratio` (a ratio in [0, 1) of the mean cluster size, e.g. 0.1) instead
+2026-12-12 13:19:11.991 +00:00 | WARNING  | vector_quantize_pytorch.vector_quantize_pytorch:__init__:397 - `threshold_ema_dead_code` is deprecated, please use `dead_code_threshold_ratio` (a ratio in [0, 1) of the mean cluster size, e.g. 0.1) instead
+2026-12-12 13:19:11.991 +00:00 | WARNING  | vector_quantize_pytorch.vector_quantize_pytorch:__init__:397 - `threshold_ema_dead_code` is deprecated, please use `dead_code_threshold_ratio` (a ratio in [0, 1) of the mean cluster size, e.g. 0.1) instead
+2026-12-12 13:19:17.792 +00:00 | WARNING  | vector_quantize_pytorch.vector_quantize_pytorch:__init__:397 - `threshold_ema_dead_code` is deprecated, please use `dead_code_threshold_ratio` (a ratio in [0, 1) of the mean cluster size, e.g. 0.1) instead
+2026-12-12 13:19:17.792 +00:00 | WARNING  | vector_quantize_pytorch.vector_quantize_pytorch:__init__:397 - `threshold_ema_dead_code` is deprecated, please use `dead_code_threshold_ratio` (a ratio in [0, 1) of the mean cluster size, e.g. 0.1) instead
+2026-12-12 13:19:17.793 +00:00 | WARNING  | vector_quantize_pytorch.vector_quantize_pytorch:__init__:397 - `threshold_ema_dead_code` is deprecated, please use `dead_code_threshold_ratio` (a ratio in [0, 1) of the mean cluster size, e.g. 0.1) instead
+2026-12-12 13:19:17.793 +00:00 | WARNING  | vector_quantize_pytorch.vector_quantize_pytorch:__init__:397 - `threshold_ema_dead_code` is deprecated, please use `dead_code_threshold_ratio` (a ratio in [0, 1) of the mean cluster size, e.g. 0.1) instead
+xtiny compute device requested: cuda
+xtiny encoder param device: cpu
+2026-12-12 13:19:18 - INFO - neuralset.extractors.neuro:864 - Applying notch filter with notch_freqs=[50.0, 60.0, 100.0, 120.0, 150.0, 180.0, 200.0, 240.0, 250.0, 300.0, 300.0]
+2026-12-12 13:23:40 - INFO - neuralset.extractors.neuro:864 - Applying notch filter with notch_freqs=[50.0, 60.0, 100.0, 120.0, 150.0, 180.0, 200.0, 240.0, 250.0, 300.0, 300.0]
+2026-12-12 13:27:54 - INFO - neuralset.extractors.neuro:864 - Applying notch filter with notch_freqs=[50.0, 60.0, 100.0, 120.0, 150.0, 180.0, 200.0, 240.0, 250.0, 300.0, 300.0]
+2026-12-12 13:32:07 - INFO - neuralset.extractors.neuro:864 - Applying notch filter with notch_freqs=[50.0, 60.0, 100.0, 120.0, 150.0, 180.0, 200.0, 240.0, 250.0, 300.0, 300.0]
+xtiny {'continuous': 0.010725}
+2026-12-12 13:36:54.887 +00:00 | WARNING  | vector_quantize_pytorch.vector_quantize_pytorch:__init__:397 - `threshold_ema_dead_code` is deprecated, please use `dead_code_threshold_ratio` (a ratio in [0, 1) of the mean cluster size, e.g. 0.1) instead
+2026-12-12 13:36:54.888 +00:00 | WARNING  | vector_quantize_pytorch.vector_quantize_pytorch:__init__:397 - `threshold_ema_dead_code` is deprecated, please use `dead_code_threshold_ratio` (a ratio in [0, 1) of the mean cluster size, e.g. 0.1) instead
+2026-12-12 13:36:54.888 +00:00 | WARNING  | vector_quantize_pytorch.vector_quantize_pytorch:__init__:397 - `threshold_ema_dead_code` is deprecated, please use `dead_code_threshold_ratio` (a ratio in [0, 1) of the mean cluster size, e.g. 0.1) instead
+2026-12-12 13:36:54.889 +00:00 | WARNING  | vector_quantize_pytorch.vector_quantize_pytorch:__init__:397 - `threshold_ema_dead_code` is deprecated, please use `dead_code_threshold_ratio` (a ratio in [0, 1) of the mean cluster size, e.g. 0.1) instead
+2026-12-12 13:36:57.360 +00:00 | WARNING  | vector_quantize_pytorch.vector_quantize_pytorch:__init__:397 - `threshold_ema_dead_code` is deprecated, please use `dead_code_threshold_ratio` (a ratio in [0, 1) of the mean cluster size, e.g. 0.1) instead
+2026-12-12 13:36:57.361 +00:00 | WARNING  | vector_quantize_pytorch.vector_quantize_pytorch:__init__:397 - `threshold_ema_dead_code` is deprecated, please use `dead_code_threshold_ratio` (a ratio in [0, 1) of the mean cluster size, e.g. 0.1) instead
+2026-12-12 13:36:57.362 +00:00 | WARNING  | vector_quantize_pytorch.vector_quantize_pytorch:__init__:397 - `threshold_ema_dead_code` is deprecated, please use `dead_code_threshold_ratio` (a ratio in [0, 1) of the mean cluster size, e.g. 0.1) instead
+2026-12-12 13:36:57.363 +00:00 | WARNING  | vector_quantize_pytorch.vector_quantize_pytorch:__init__:397 - `threshold_ema_dead_code` is deprecated, please use `dead_code_threshold_ratio` (a ratio in [0, 1) of the mean cluster size, e.g. 0.1) instead
+tiny compute device requested: cuda
+tiny encoder param device: cpu
+2026-12-12 13:36:57 - INFO - neuralset.extractors.neuro:864 - Applying notch filter with notch_freqs=[50.0, 60.0, 100.0, 120.0, 150.0, 180.0, 200.0, 240.0, 250.0, 300.0, 300.0]
+2026-12-12 13:56:12 - INFO - neuralset.extractors.neuro:864 - Applying notch filter with notch_freqs=[50.0, 60.0, 100.0, 120.0, 150.0, 180.0, 200.0, 240.0, 250.0, 300.0, 300.0]
+2026-12-12 14:16:06 - INFO - neuralset.extractors.neuro:864 - Applying notch filter with notch_freqs=[50.0, 60.0, 100.0, 120.0, 150.0, 180.0, 200.0, 240.0, 250.0, 300.0, 300.0]
+[modal-client] 2026-12-12T14:20:45+0000 Received a cancellation signal while processing input ('in-01M9N6FMEGY4TCG2R7KBAEQ61K:1797081518545-0',)
+[modal-client] 2026-12-12T14:20:45+0000 Successfully canceled input ('in-01M9N6FMEGY4TCG2R7KBAEQ61K:1797081518545-0',)
+Stopping app - uncaught exception raised locally: RemoteError('Function call was cancelled by user or a failure.').
+[modal-client] 2026-12-12T14:21:25+0000 Detected 1 background thread(s) [ExecutorManagerThread] still running after container exit. This will prevent runner shutdown for up to 30 seconds.
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /Users/aggar/Desktop/x-b2d/scripts/run_phase12_modal.py:208 in main          │
+│                                                                              │
+│   207 def main(sizes: str = "xtiny,tiny,small,base"):                        │
+│ ❱ 208 │   report = run.remote(sizes=sizes.split(","))                        │
+│   209 │   print(json.dumps(report, indent=2, default=float))                 │
+│                                                                              │
+│ /Users/aggar/.local/share/uv/tools/modal/lib/python3.13/site-packages/modal/ │
+│ _object.py:46 in wrapped                                                     │
+│                                                                              │
+│    45 │   │   await self.hydrate()                                           │
+│ ❱  46 │   │   return await method(self, *args, **kwargs)                     │
+│    47                                                                        │
+│                                                                              │
+│ /Users/aggar/.local/share/uv/tools/modal/lib/python3.13/site-packages/modal/ │
+│ _functions.py:1841 in remote                                                 │
+│                                                                              │
+│   1840 │   │                                                                 │
+│ ❱ 1841 │   │   return await self._call_function(args, kwargs)                │
+│   1842                                                                       │
+│                                                                              │
+│ /Users/aggar/.local/share/uv/tools/modal/lib/python3.13/site-packages/modal/ │
+│ _functions.py:1778 in _call_function                                         │
+│                                                                              │
+│   1777 │   │                                                                 │
+│ ❱ 1778 │   │   return await invocation.run_function()                        │
+│   1779                                                                       │
+│                                                                              │
+│ /Users/aggar/.local/share/uv/tools/modal/lib/python3.13/site-packages/modal/ │
+│ _functions.py:483 in run_function                                            │
+│                                                                              │
+│    482 │   │   │   if await_response.output.result.status in TERMINAL_STATUS │
+│ ❱  483 │   │   │   │   return await _process_result(                         │
+│    484 │   │   │   │   │   await_response.output.result, await_response.outp │
+│                                                                              │
+│ /Users/aggar/.local/share/uv/tools/modal/lib/python3.13/site-packages/modal/ │
+│ _utils/function_utils.py:574 in _process_result                              │
+│                                                                              │
+│   573 │   │                                                                  │
+│ ❱ 574 │   │   raise RemoteError(result.exception)                            │
+│   575                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────╯
+RemoteError: Function call was cancelled by user or a failure.
+exit=1

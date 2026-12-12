@@ -1,0 +1,143 @@
+{
+  "subject": "sub-01",
+  "sessions": {
+    "1": {
+      "n_triggers": 4080,
+      "n_codes": 201,
+      "reps_per_code_min_max": [
+        20,
+        24
+      ],
+      "dropped_channels": []
+    },
+    "2": {
+      "n_triggers": 4080,
+      "n_codes": 201,
+      "reps_per_code_min_max": [
+        20,
+        24
+      ],
+      "dropped_channels": []
+    },
+    "3": {
+      "n_triggers": 4080,
+      "n_codes": 201,
+      "reps_per_code_min_max": [
+        20,
+        24
+      ],
+      "dropped_channels": []
+    },
+    "4": {
+      "n_triggers": 4080,
+      "n_codes": 201,
+      "reps_per_code_min_max": [
+        20,
+        24
+      ],
+      "dropped_channels": []
+    }
+  },
+  "sizes": {
+    "xtiny": {
+      "n_trials": 16000,
+      "feature_dim": 16128,
+      "gate1_split_half_identification": {
+        "continuous": 0.010725
+      },
+      "chance": 0.005,
+      "cross_session_bridge": {
+        "n_classes_held_out": 100,
+        "n_classes_calibration": 100,
+        "k": 64,
+        "no_bridge": 0.013157894736842105,
+        "procrustes": 0.008684210526315789,
+        "coral": 0.014210526315789474,
+        "chance": 0.01
+      }
+    },
+    "tiny": {
+      "n_trials": 16000,
+      "feature_dim": 24192,
+      "gate1_split_half_identification": {
+        "continuous": 0.0116875,
+        "zero_padded": 0.013012500000000001
+      },
+      "chance": 0.005,
+      "cross_session_bridge": {
+        "n_classes_held_out": 100,
+        "n_classes_calibration": 100,
+        "k": 64,
+        "no_bridge": 0.014473684210526316,
+        "procrustes": 0.014473684210526316,
+        "coral": 0.016052631578947367,
+        "chance": 0.01
+      }
+    },
+    "small": {
+      "n_trials": 16000,
+      "feature_dim": 48384,
+      "gate1_split_half_identification": {
+        "continuous": 0.010587499999999998
+      },
+      "chance": 0.005,
+      "cross_session_bridge": {
+        "n_classes_held_out": 100,
+        "n_classes_calibration": 100,
+        "k": 64,
+        "no_bridge": 0.011578947368421053,
+        "procrustes": 0.012368421052631579,
+        "coral": 0.01263157894736842,
+        "chance": 0.01
+      }
+    },
+    "base": {
+      "n_trials": 16000,
+      "feature_dim": 96768,
+      "gate1_split_half_identification": {
+        "continuous": 0.010549999999999999
+      },
+      "chance": 0.005,
+      "cross_session_bridge": {
+        "n_classes_held_out": 100,
+        "n_classes_calibration": 100,
+        "k": 64,
+        "no_bridge": 0.014473684210526316,
+        "procrustes": 0.011052631578947368,
+        "coral": 0.013421052631578948,
+        "chance": 0.01
+      }
+    }
+  },
+  "n_concepts_kept": 200,
+  "count_median_all_codes": 81.0,
+  "count_range_kept": [
+    80,
+    84
+  ],
+  "dropped_codes": [
+    99999
+  ],
+  "dropped_code_counts": [
+    96
+  ],
+  "reps_per_concept": 80,
+  "geometry": {
+    "cka": {
+      "xtiny|tiny": 0.9627319462999928,
+      "xtiny|small": 0.9529935088780302,
+      "xtiny|base": 0.9419665417553393,
+      "tiny|small": 0.9770857972876467,
+      "tiny|base": 0.9719610238183911,
+      "small|base": 0.9877127521764794
+    },
+    "rsa": {
+      "xtiny|tiny": 0.9319928212114169,
+      "xtiny|small": 0.9180286839602156,
+      "xtiny|base": 0.9004735053944376,
+      "tiny|small": 0.9557371832819743,
+      "tiny|base": 0.9448647575124434,
+      "small|base": 0.9743243780251072
+    }
+  }
+}
