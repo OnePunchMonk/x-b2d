@@ -1,0 +1,195 @@
+✓ Initialized. View run at 
+https://modal.com/apps/onepunchmonk/main/ap-3OydVnYVYyboBEGOu0dLzi
+✓ Created objects.
+├── 🔨 Created mount /Users/aggar/Desktop/x-b2d/scripts/bridge_matched_modal.py
+├── 🔨 Created mount /Users/aggar/Desktop/x-b2d/xb2d
+└── 🔨 Created function run.
+xtiny {"no_bridge_mean": 0.013105263157894736, "procrustes_minus_none": {"mean": -0.002394736842105263, "ci95": [-0.003767957541920025, -0.0010215161422905007], "n_positive": 1, "of": 10}, "coral_minus_none": {"mean": -0.00044736842105263136, "ci95": [-0.0010751881535515078, 0.00018045131144624513], "n_positive": 3, "of": 10}, "matched_reps_per_arm": 16, "pooled_matched": {"mean": 0.006987500000000001, "sd_over_splits": 0.0007168725479469836}, "within_session_matched": {"1": {"reps": 16, "top1": 0.0079375}, "2": {"reps": 16, "top1": 0.006}, "3": {"reps": 16, "top1": 0.006625000000000001}, "4": {"reps": 16, "top1": 0.006937499999999999}}, "within_session_mean": 0.006875}
+tiny {"no_bridge_mean": 0.012947368421052633, "procrustes_minus_none": {"mean": -0.0005263157894736846, "ci95": [-0.002454301984738602, 0.0014016704057912327], "n_positive": 4, "of": 10}, "coral_minus_none": {"mean": 0.0003421052631578946, "ci95": [-0.00042668569857754927, 0.0011108962248933384], "n_positive": 6, "of": 10}, "matched_reps_per_arm": 16, "pooled_matched": {"mean": 0.0063750000000000005, "sd_over_splits": 0.0008900491559458949}, "within_session_matched": {"1": {"reps": 16, "top1": 0.009312499999999998}, "2": {"reps": 16, "top1": 0.006687500000000001}, "3": {"reps": 16, "top1": 0.006562500000000001}, "4": {"reps": 16, "top1": 0.006875000000000001}}, "within_session_mean": 0.007359375}
+small {"no_bridge_mean": 0.011605263157894737, "procrustes_minus_none": {"mean": -5.263157894736855e-05, "ci95": [-0.0013890869039306555, 0.0012838237460359183], "n_positive": 5, "of": 10}, "coral_minus_none": {"mean": 0.0003157894736842104, "ci95": [-0.0003647002696116472, 0.0009962792169800681], "n_positive": 7, "of": 10}, "matched_reps_per_arm": 16, "pooled_matched": {"mean": 0.00625, "sd_over_splits": 0.0008315084184781298}, "within_session_matched": {"1": {"reps": 16, "top1": 0.009250000000000001}, "2": {"reps": 16, "top1": 0.0071874999999999994}, "3": {"reps": 16, "top1": 0.0080625}, "4": {"reps": 16, "top1": 0.0079375}}, "within_session_mean": 0.008109375}
+base {"no_bridge_mean": 0.01263157894736842, "procrustes_minus_none": {"mean": -0.001552631578947368, "ci95": [-0.003014734159515371, -9.052899837936452e-05], "n_positive": 2, "of": 10}, "coral_minus_none": {"mean": 0.00010526315789473727, "ci95": [-0.0007696522263427938, 0.0009801785421322683], "n_positive": 4, "of": 10}, "matched_reps_per_arm": 16, "pooled_matched": {"mean": 0.006125, "sd_over_splits": 0.00068976898306607}, "within_session_matched": {"1": {"reps": 16, "top1": 0.008687499999999999}, "2": {"reps": 16, "top1": 0.007062500000000001}, "3": {"reps": 16, "top1": 0.007062500000000001}, "4": {"reps": 16, "top1": 0.0075}}, "within_session_mean": 0.007578125}
+{
+  "xtiny": {
+    "no_bridge_mean": 0.013105263157894736,
+    "procrustes_minus_none": {
+      "mean": -0.002394736842105263,
+      "ci95": [
+        -0.003767957541920025,
+        -0.0010215161422905007
+      ],
+      "n_positive": 1,
+      "of": 10
+    },
+    "coral_minus_none": {
+      "mean": -0.00044736842105263136,
+      "ci95": [
+        -0.0010751881535515078,
+        0.00018045131144624513
+      ],
+      "n_positive": 3,
+      "of": 10
+    },
+    "matched_reps_per_arm": 16,
+    "pooled_matched": {
+      "mean": 0.006987500000000001,
+      "sd_over_splits": 0.0007168725479469836
+    },
+    "within_session_matched": {
+      "1": {
+        "reps": 16,
+        "top1": 0.0079375
+      },
+      "2": {
+        "reps": 16,
+        "top1": 0.006
+      },
+      "3": {
+        "reps": 16,
+        "top1": 0.006625000000000001
+      },
+      "4": {
+        "reps": 16,
+        "top1": 0.006937499999999999
+      }
+    },
+    "within_session_mean": 0.006875
+  },
+  "tiny": {
+    "no_bridge_mean": 0.012947368421052633,
+    "procrustes_minus_none": {
+      "mean": -0.0005263157894736846,
+      "ci95": [
+        -0.002454301984738602,
+        0.0014016704057912327
+      ],
+      "n_positive": 4,
+      "of": 10
+    },
+    "coral_minus_none": {
+      "mean": 0.0003421052631578946,
+      "ci95": [
+        -0.00042668569857754927,
+        0.0011108962248933384
+      ],
+      "n_positive": 6,
+      "of": 10
+    },
+    "matched_reps_per_arm": 16,
+    "pooled_matched": {
+      "mean": 0.0063750000000000005,
+      "sd_over_splits": 0.0008900491559458949
+    },
+    "within_session_matched": {
+      "1": {
+        "reps": 16,
+        "top1": 0.009312499999999998
+      },
+      "2": {
+        "reps": 16,
+        "top1": 0.006687500000000001
+      },
+      "3": {
+        "reps": 16,
+        "top1": 0.006562500000000001
+      },
+      "4": {
+        "reps": 16,
+        "top1": 0.006875000000000001
+      }
+    },
+    "within_session_mean": 0.007359375
+  },
+  "small": {
+    "no_bridge_mean": 0.011605263157894737,
+    "procrustes_minus_none": {
+      "mean": -5.263157894736855e-05,
+      "ci95": [
+        -0.0013890869039306555,
+        0.0012838237460359183
+      ],
+      "n_positive": 5,
+      "of": 10
+    },
+    "coral_minus_none": {
+      "mean": 0.0003157894736842104,
+      "ci95": [
+        -0.0003647002696116472,
+        0.0009962792169800681
+      ],
+      "n_positive": 7,
+      "of": 10
+    },
+    "matched_reps_per_arm": 16,
+    "pooled_matched": {
+      "mean": 0.00625,
+      "sd_over_splits": 0.0008315084184781298
+    },
+    "within_session_matched": {
+      "1": {
+        "reps": 16,
+        "top1": 0.009250000000000001
+      },
+      "2": {
+        "reps": 16,
+        "top1": 0.0071874999999999994
+      },
+      "3": {
+        "reps": 16,
+        "top1": 0.0080625
+      },
+      "4": {
+        "reps": 16,
+        "top1": 0.0079375
+      }
+    },
+    "within_session_mean": 0.008109375
+  },
+  "base": {
+    "no_bridge_mean": 0.01263157894736842,
+    "procrustes_minus_none": {
+      "mean": -0.001552631578947368,
+      "ci95": [
+        -0.003014734159515371,
+        -9.052899837936452e-05
+      ],
+      "n_positive": 2,
+      "of": 10
+    },
+    "coral_minus_none": {
+      "mean": 0.00010526315789473727,
+      "ci95": [
+        -0.0007696522263427938,
+        0.0009801785421322683
+      ],
+      "n_positive": 4,
+      "of": 10
+    },
+    "matched_reps_per_arm": 16,
+    "pooled_matched": {
+      "mean": 0.006125,
+      "sd_over_splits": 0.00068976898306607
+    },
+    "within_session_matched": {
+      "1": {
+        "reps": 16,
+        "top1": 0.008687499999999999
+      },
+      "2": {
+        "reps": 16,
+        "top1": 0.007062500000000001
+      },
+      "3": {
+        "reps": 16,
+        "top1": 0.007062500000000001
+      },
+      "4": {
+        "reps": 16,
+        "top1": 0.0075
+      }
+    },
+    "within_session_mean": 0.007578125
+  }
+}
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/onepunchmonk/main/ap-3OydVnYVYyboBEGOu0dLzi
