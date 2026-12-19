@@ -10,7 +10,10 @@ import numpy as np
 
 STIM = "stim"
 MONTAGE = "colin27_1005"  # MNI-based (colin27) positions, the montage universal-brain's tests use
-UNIT_SCALE = 1e-6  # assumed microvolts -> volts for MNE; the processor robust-scales anyway
+# The stream is already in volts (median |x| about 1e-5). This factor therefore makes the fif
+# values 1e-6 of the stream. The processor's per-channel RobustScaler cancels the constant,
+# so encoder inputs are unaffected; raw amplitudes in the fif are not in microvolts.
+UNIT_SCALE = 1e-6
 
 
 def load_stream(npy_path: str) -> dict:
